@@ -120,11 +120,23 @@
   <data name="Comments" xml:space="preserve">
     <value>Commentaires</value>
   </data>
+  <data name="CommentsLength" xml:space="preserve">
+    <value>Le champ {0} doit contenir entre {1} et {2} caractères.</value>
+  </data>
+  <data name="CommentsRequired" xml:space="preserve">
+    <value>Le champ {0} est obligatoire.</value>
+  </data>
   <data name="CompletionDate" xml:space="preserve">
     <value>Complétée le</value>
   </data>
   <data name="Name" xml:space="preserve">
     <value>Nom</value>
+  </data>
+  <data name="NameLength" xml:space="preserve">
+    <value>Le champ {0} doit contenir entre {1} et {2} caractères.</value>
+  </data>
+  <data name="NameRequired" xml:space="preserve">
+    <value>Le champ {0} est obligatoire.</value>
   </data>
   <data name="Project" xml:space="preserve">
     <value>Projet</value>

@@ -4,7 +4,6 @@ using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.EntityFrameworkCore;
 using RevisionFinDeSession.Data;
 using RevisionFinDeSession.Models;
@@ -24,8 +23,24 @@ namespace RevisionFinDeSession.Controllers
         // GET: Projets
         public async Task<IActionResult> Index()
         {
-            // TODO: Utiliser le ViewModel ProjectVM pour afficher le nombre de tâches complétées et non complétées
-            return View(await _context.Projects.ToListAsync());
+            List<Project> projets = await _context.Projects.ToListAsync();
+            List<ProjectVM> projetsVM = new List<ProjectVM>();
+
+            foreach (Project projet in projets)
+            {
+                ProjectVM vm = new ProjectVM
+                {
+                    Project = projet,
+                    NbCompletedTasks = await _context.MyTasks
+                        .CountAsync(t => t.ProjectId == projet.Id && t.CompletionDate != null),
+                    NbUncompletedTasks = await _context.MyTasks
+                        .CountAsync(t => t.ProjectId == projet.Id && t.CompletionDate == null)
+                };
+
+                projetsVM.Add(vm);
+            }
+
+            return View(projetsVM);
         }
 
         // GET: Projets/Create

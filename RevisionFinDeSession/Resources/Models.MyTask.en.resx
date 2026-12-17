@@ -120,10 +120,25 @@
   <data name="Comments" xml:space="preserve">
     <value>Comments</value>
   </data>
+  <data name="CommentsLength" xml:space="preserve">
+    <value>The {0} field must be between {1} and {2} characters.</value>
+  </data>
+  <data name="CommentsRequired" xml:space="preserve">
+    <value>The {0} field is required.</value>
+  </data>
   <data name="CompletionDate" xml:space="preserve">
     <value>Completed On</value>
   </data>
   <data name="Name" xml:space="preserve">
     <value>Name</value>
+  </data>
+  <data name="NameLength" xml:space="preserve">
+    <value>The {0} field must be between {1} and {2} characters.</value>
+  </data>
+  <data name="NameRequired" xml:space="preserve">
+    <value>The {0} field is required.</value>
+  </data>
+  <data name="Project" xml:space="preserve">
+    <value>Project</value>
   </data>
 </root>
